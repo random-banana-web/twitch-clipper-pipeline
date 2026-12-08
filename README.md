@@ -6,28 +6,7 @@ An automated systems and media-engineering pipeline for ingesting live or pre-re
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    subgraph Ingestion
-        IRC[Asyncio IRC Velocity Monitor + HLS Ring Buffer] --> S1Live[Stage 1: Multi-Zone FFmpeg Composite]
-        REST[Scheduled REST API Poller] --> S1Harv[Stage 1: Multi-Zone FFmpeg Composite]
-        Offline[Offline CLI / Interactive Trimmer] --> S1Off[Stage 1: Multi-Zone FFmpeg Composite]
-    end
-
-    subgraph Candidate Ranking Live Path
-        S1Live --> TopKCheck{Beats Top-K Pool Min?}
-        TopKCheck -- No --> Discard[Evict & Unlink Temp File]
-        TopKCheck -- Yes / Merge Window --> TopKPool[Top-K Candidate Pool]
-    end
-
-    subgraph Deferred ASR & Stage 2 Burn-In
-        S1Harv --> Stage2[Stage 2: ASR + ASS Subtitle Burn-In]
-        S1Off --> Stage2
-        TopKPool -- Session End / Rolling Cadence --> Stage2
-        Stage2 --> StorageCheck{Disk Quota Enforcement}
-        StorageCheck --> Out[Output: clips/ directory]
-    end
-```
+![Pipeline Architecture](assets/architecture.png)
 
 ---
 
