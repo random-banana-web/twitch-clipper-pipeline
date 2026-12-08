@@ -6,7 +6,7 @@ An automated systems and media-engineering pipeline for ingesting live or pre-re
 
 ## Architecture
 
-![Pipeline Architecture](assets/architecture.png)
+![Pipeline Architecture](architecture.png)
 
 ---
 
