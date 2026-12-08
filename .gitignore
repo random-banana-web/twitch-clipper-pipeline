@@ -1,0 +1,33 @@
+# Environment & Secrets
+.env
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Runtime Media & Buffers
+clips/
+stage1_candidates/
+stream_buffers/
+temp/
+*.mp4
+*.mkv
+*.mov
+*.ts
+*.wav
+*.mp3
+*.ass
+
+# Runtime State
+harvester_state.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
